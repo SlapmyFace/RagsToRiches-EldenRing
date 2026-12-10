@@ -1,4 +1,4 @@
-consumablesList = [
+const consumablesList = [
 "Bone Dart (5x)",
 "Crystal Dart (3x)",
 "Poisonbone Dart (5x)",
@@ -84,10 +84,25 @@ consumablesList = [
 "Spellproof Dried Liver (2x)",
 "Fireproof Dried Liver (2x)",
 "Lightningproof  Dried Liver (2x)",
-"Holyproof Dried Liver (2x)"
+"Holyproof Dried Liver (2x)",
+"Boiled Prawn (2x)",
+"Boiled Crab",
+"Raw Meat Dumpling",
+"Throwing Dagger (5x)",
+"Kukri (3x) ",
+"Fan Daggers (3x)",
+"Poisoned Stone (3x)",
+"Poisoned Stone Clump (2x)",
+"Explosive Stone (3x) ",
+"Explosive Stone Clump (2x)",
+"Gravity Stone Chunk (3x)",
+"Gravity Stone Fan (2x)",
+"Glintstone Scrap (5x) ",
+"Large Glintstone Scrap (2x)",
+"Starlight Shard"
 ];
 
-consumablesListDLC = [
+const consumablesListDLC = [
 "Messmerfire Grease",
 "Drawstring Messmerfire Grease",
 "Dragonbolt Grease",
@@ -130,7 +145,9 @@ consumablesListDLC = [
 "Well-Pickled Turtle Neck"
 ]
 
-uncraftablesList = [
+const consumablesListAll = [...consumablesList, ...consumablesListDLC]
+
+const uncraftablesList = [
 "Boiled Prawn (2x)",
 "Boiled Crab",
 "Raw Meat Dumpling",
@@ -148,7 +165,7 @@ uncraftablesList = [
 "Starlight Shard"
 ];
 
-craftingMaterialsList = [
+const craftingMaterialsList = [
 "Aeonian Butterfly",
 "Albinauric Bloodclot",
 "Altus Bloom (3x)",
@@ -214,10 +231,25 @@ craftingMaterialsList = [
 "Trina's Lily",
 "Turtle Neck Meat",
 "Volcanic Stone",
-"Yellow Ember"
+"Yellow Ember",
+"Boiled Prawn (2x)",
+"Boiled Crab",
+"Raw Meat Dumpling",
+"Throwing Dagger (5x)",
+"Kukri (3x) ",
+"Fan Daggers (3x)",
+"Poisoned Stone (3x)",
+"Poisoned Stone Clump (2x)",
+"Explosive Stone (3x) ",
+"Explosive Stone Clump (2x)",
+"Gravity Stone Chunk (3x)",
+"Gravity Stone Fan (2x)",
+"Glintstone Scrap (5x) ",
+"Large Glintstone Scrap (2x)",
+"Starlight Shard"
 ];
 
-craftingMaterialsListDLC = [
+const craftingMaterialsListDLC = [
 "Spiritgrave Stone",
 "Gas Stone (2x)",
 "Nailstone (2x)",
@@ -258,7 +290,9 @@ craftingMaterialsListDLC = [
 "Swollen Grape"
 ];
 
-weaponsList = [
+const craftingMaterialsListAll = [...craftingMaterialsList, ...craftingMaterialsListDLC]
+
+const weaponsList = [
 "Omen Bairn",
 "Wraith Calling Bell",
 "Ancestral Infant's Head",
@@ -618,7 +652,7 @@ weaponsList = [
 "Morgott's Cursed Sword"
 ];
 
-weaponsListDLC = [
+const weaponsListDLC = [
 "Dueling Shield",
 "Carian Thrusting Shield",
 "Dryleaf Arts",
@@ -711,7 +745,9 @@ weaponsListDLC = [
 "Black Steel Greatshield"
 ];
 
-talismansList = [
+const weaponsListAll = [...weaponsList, ...weaponsListDLC]
+
+const talismansList = [
 "Crimson Amber Medallion",
 "Crimson Amber Medallion +1",
 "Cerulean Amber Medallion",
@@ -808,7 +844,7 @@ talismansList = [
 "Blessed Dew Talisman"
 ];
 
-talismansListDLC = [
+const talismansListDLC = [
 "Talisman of Lord's Bestowal",
 "Dried Bouquet",
 "Ailment Talisman",
@@ -835,7 +871,9 @@ talismansListDLC = [
 "Crusade Insignia"
 ]
 
-legendaryList = [
+const talismansListAll = [...talismansList, ...talismansListDLC]
+
+const legendaryList = [
 "Regal Omen Bairn",
 "Scorpion's Stinger",
 "Rivers of Blood",
@@ -855,7 +893,7 @@ legendaryList = [
 "Millicent's Prosthesis"
 ];
 
-legendaryListDLC = [
+const legendaryListDLC = [
     
 "Stalwart Horn Charm +2",
 "Immunizing Horn Charm +2",
@@ -887,7 +925,9 @@ legendaryListDLC = [
 "Two-Headed Turtle Talisman"
 ];
 
-armorList = [
+const legendaryListAll = [...legendaryList, ...legendaryListDLC]
+
+const armorList = [
     ["Silver Grooved Set", ["Silver Grooved Helm", "Silver Grooved Armor", "Silver Grooved Gauntlets", "Silver Grooved Greaves"]],
     ["Steel Set", ["Steel Helm", "Steel Armor", "Steel Gauntlets", "Steel Greaves"]],
     ["Leontiel's Set", ["Leontiel's Hat", "Leontiel's Armor", "Leontiel's Leather Gloves", "Leontiel's Boots"]],
@@ -1047,7 +1087,7 @@ armorList = [
 ["Zamor Set", ["Zamor Mask", "Zamor Armor", "Zamor Bracelets", "Zamor Legwraps"]]
 ];
 
-armorListDLC = [
+const armorListDLC = [
     
 ["Fire Knight Set", ["Fire Knight Helm", "Fire Knight Armor", "Fire Knight Gauntlets", "Fire Knight Greaves"]],
 ["Wego's Set", ["Death Mask Helm", "Fire Knight Armor", "Fire Knight Gauntlets", "Fire Knight Greaves"]],
@@ -1086,7 +1126,9 @@ armorListDLC = [
 ["Young Lion's Set", ["Young Lion's Helm", "Young Lion's Armor", "Young Lion's Gauntlets", "Young Lion's Greaves"]]
 ];
 
-miracleList = [
+const armorListAll = [...armorList, ...armorListDLC]
+
+const miracleList = [
 "Agheel's Flame",
 "Ancient Dragons' Lightning Spear",
 "Ancient Dragons' Lightning Strike",
@@ -1190,7 +1232,7 @@ miracleList = [
 "Wrath of Gold"
 ];
 
-miracleListDLC = [
+const miracleListDLC = [
 "Furious Blade of Ansbach",
 "Heal From Afar",
 "Aspects of the Crucible: Thorns",
@@ -1221,7 +1263,9 @@ miracleListDLC = [
 "Spira"
 ]
 
-spellList = [
+const miracleListAll = [...miracleList, ...miracleListDLC]
+
+const spellList = [
 "Adula's Moonblade",
 "Ambush Shard",
 "Ancient Death of Rancor",
@@ -1295,7 +1339,7 @@ spellList = [
 "Zamor Ice Storm"
 ];
 
-spellListDLC = [
+const spellListDLC = [
 "Miriam's Vanishing",
 "Glintblade Trio",
 "Rellana's Twin Moons",
@@ -1312,7 +1356,9 @@ spellListDLC = [
 "Cherishing Fingers"
 ]
 
-ashOfWarList = [
+const spellListAll = [...spellList, ...spellListDLC]
+
+const ashOfWarList = [
 "Ash of War: Stamp (Upward Cut)",
 "Ash of War: Stamp (Sweep)",
 "Ash of War: Wild Strikes",
@@ -1406,7 +1452,7 @@ ashOfWarList = [
 "Ash of War: No Skill"
 ];
 
-ashOfWarListDLC = [
+const ashOfWarListDLC = [
 "Ash of War: Dryleaf Whirlwind",
 "Ash of War: Aspects of the Crucible: Wings",
 "Ash of War: Spinning Gravity Thrust",
@@ -1435,7 +1481,7 @@ ashOfWarListDLC = [
 ];
 
 
-misfortuneList = [
+const misfortuneList = [
 //Format: Whole text, effect text, number of turns
 ["Right Hand 1 broken. Stash the item in the slot.",  "Stash RH1", 1],
 ["Right Hand 1 broken. Stash the item in the slot.", "Stash RH1", 1],
@@ -1456,7 +1502,7 @@ misfortuneList = [
 ["Your leggings broke. Stash the item in the slot.", "Stash leggings", 1],
 ["Your gauntlets broke. Stash the item in the slot.", "Stash gauntlets", 1],
 ["Unequip your pants and leave the slot free.. Giggity.", "Empty leg slot", 1],
-["Unequip your chestpiece and leave the slot free. Time to get schwifty.", "Empty chest slot", 1],
+["Unequip your chestpiece and leave the slot free for one round. Time to get schwifty.", "Empty chest slot", 1],
 ["Unequip your gloves and leave the slot free. Bare hands bear hands.", "Empty gauntlet slot", 1],
 ["You have been cursed with the daedicars effect for the next match. Equip the Daedicar talisman.", "Daedicar effect", 1],
 ["You have been cursed with the daedicars effect for the next match. Equip the Daedicar talisman.", "Daedicar effect", 1],
@@ -1474,7 +1520,7 @@ misfortuneList = [
 ["Unequip all rings. You can reequip them after next match. (Daedicar's stays on if active.)", "Leave ring slots free", 1]
 ];
 
-challengeList = [
+const challengeList = [
 //Format: Whole text, effect text, number of turns
 ["Rolling is only possible with an empty active left hand slot for next match", "Challenge: Left hand empty roll only", 1],
 ["Rolling is only possible with an empty active right hand slot for next match", "Challenge: Right hand empty roll only", 1],
@@ -1486,26 +1532,29 @@ challengeList = [
 ["You need to fight with 70%+ equip load next match.", "Challenge: Bull Goat Buffoon", 1],
 ["Swap every right hand slot item with the according left hand slot item (r1 with l1, etc...). You are not allowed to two-hand your left hand items.", "Challenge: Left hand mode", 1],
 ["Parry at least once in this round, and before you riposte, you have to spin around twice.", "Challenge: The spinposte", 1],
-["If you manage to make your enemy do a cheeky gesture at you (or teabag you), whether you are alive or dead, you get +2 rolls.", "Challenge: Piss off enemy", 1],
+["Bring the enemy to BM at you with emotes (apart from bows) or teabagging. If you succeed, +2 rolls. No penalty if not.", "Challenge: Piss off enemy", 1],
 ["Humiliate your enemy. The final hit on any kill needs to be a critical attack.", "Challenge: Humiliation", 1],
-["You can't input anything until you've been hit once, starting from the moment the enemy spawns. You are allowed to communicate with emotes, however.", "Challenge: Controller disconnected", 1],
-["You are now samurai. Equip any reeds' or white reed's set you have (and leave those you don't have empty). If you have a katana with unsheathe, use it. ", "Challenge: Honorable Samurai", 1],
-["You have to press right d-pad every time you hit the enemy with your weapon even once.", "Challenge: The Jack Of No Trades", 1],
+["You can't input anything until you've been hit once, starting from the moment the enemy spawns or they see you. You are allowed to communicate with emotes, however.", "Challenge: Controller disconnected", 1],
+["You are now samurai. Equip any reeds' or white reed's set you have (and leave those you don't have empty). If you have a katana with unsheathe, use it. If not, sword and board. No greatswords or heavy swords of any kind.", "Challenge: Honorable Samurai", 1],
+["You have to press right d-pad every time you hit the enemy with your weapon. One input resulting in multi hits does not invalidate the challenge.", "Challenge: The Jack Of No Trades", 1],
 ["Light roll time. You have to fight with under 30% equip load.", "Challenge: The Butterfly", 1],
-["After the first action on an enemy you can't let your stamina regen to full, ever, until at least one enemy is dead.", "Challenge: Beserk", 1],
+["After the first action on an enemy you can't let your stamina regen to full, ever, until at least one enemy is dead.", "Challenge: Beserker", 1],
 ["Fucked paired weapons mode. Equip a different category of offensive melee weapon in each hand and hit at least once with both of them.", "Challenge: Depower stance", 1],
-["Equip any soldier or knight helmet, and no chestplate. You have to run or walk at the enemy the entire time, you cannot retreat, until the match is over.", "Challenge: No fear", 1],
+["Equip any soldier or knight helmet, and no chestplate. You cannot walk, jump or dodge backwards from the moment the enemy sees you. No backsteps. You are allowed to dodge to the side.", "Challenge: No fear", 1],
 ["You have to fight naked. Leave every armor slot free.", "Challenge: The Naked Man", 1],
-["You have to hold B (or running button) the entire time. No releasing. Pretend it's glued shut.", "Challenge: B button stuck", 1],
-["You have to use 5 buff consumables or spells before the fighting starts. You can't attack anything until you have.", "The duelist", 1],
-["Equip any soldier or knight helmet, and no chestplate. If possible, equip a fist weapon and kill your enemy with it.", "The buff bitch", 1],
-["You can only deal damage when your feet are off the ground.", "The Jumpman", 1]
+["You have to hold B (or running button) starting from spawn / enemy spawn. No releasing. Pretend it's glued shut.", "Challenge: B button stuck", 1],
+["You have to use 5 buff consumables or spells before the fighting starts, but after the enemies see you. You can't attack anything until you have. You are allowed to craft waste greases for this, but you need to remove the effects with a swap if you do.", "Challenge: The duelist", 1],
+["Equip any soldier or knight helmet, and no chestplate. If possible, equip a fist weapon and kill an enemy with it.", "Challenge: The jock", 1],
+["You can only input attacks while your feet are off the ground.", "Challenge: The Jumpman", 1],
+["Parry at least one attack this round, you cannot riposte this round at all.", "Challenge: No Riposte BM", 1],
+["If theres any int users on the enemy team, they need to die first.", "Challenge: Chase the wizard", 1],
+["If the enemy at any point uses a meta weapon (Bloodhound Blade, Blasphemous Blade, Sacred Relic Sword, Starscourge Greatswords, Hand of Malenia, Stars of Ruin, Comet Azur), you get +1 rolls. If not, no penalties.", "Challenge: Meta builds are rampant", 1]
 ];
 
-tutorial = "Welcome to Rags to Riches!\nThis is a challenge type for Elden Ring PVP in which you rise from poor peasant to Ruin Greatsword-wielding menace by winning matches.\n\nThe Setup:\n1. Have a character with (ideally) all items in the game, and stash them all, except for: \n2. Start with the Commoners Set + Shortsword + Rickety Shield with no talismans\n3. Stats, infusions on weapons are all your choice\n\nThe Routine:\n1. Equip your character from everything you have in your inventory\n2. Begin a colosseum match or an invasion\n3. Fight with your pre-equipped stuff and the challenges that are currently active \n4. Every kill / round won nets you a click on 'Win', every death means one click on 'Lose'.\n5. See your amount of rewards and click the buttons, add rewarded items from the storage to your inventory. Do what it says on misfortunes.\n6. You can decide for yourself if you can change your equipment while in an invasion or undead match, but switching with D-Pad is always fine.\n7. In between rounds you can visit go the Roundtable and change Affinities, upgrade and change stuff around.\n\nWord meanings:\nReward - An item that has been given to you via the reward system. Rarities:\nWhite: Common, Blue: Rare, Orange: Legendary, Misfortune: Red, Grey: Armor, Turquoise: Spells\nMisfortune: An 'anti'-reward where you are penalized for losing by unequipping or stashing an equipped item.\nUnequip - Empty the slot the item is equipped in, keeping it in the inventory. Unless specified, the slot can be filled with another item but not the same one (until after the next fight).\nRemove / Stash - Put the item back into the storage. You may win it again.\nChallenge: A special misfortune type that limits your playstyle, but rewards you if you fulfill its conditions:\nWinning an encounter with the conditions active gives thhe respective additional rolls, but failing it forfeits any rolls you would have gained.\n\nAdditional stuff:\nRewards that you already have in your inventory are wasted.\nThe starting set / shortsword / shield are safe from stashing unless you want you're really hardcore I guess.\nIf you don't have an item it says and 'Go and fucking get it' isn't on the table, you may reroll.\nKilling furled fingers / hunters / the host and then dying means Win for every kill and then Lose for the death. There are no draws.\nYou can adjust the percentages of the different tiers in the options, there are also a lot of defaults.\nHave Fun and stay respectful.";
+const tutorial = "Welcome to Rags to Riches!\nThis is a challenge type for Elden Ring PVP in which you rise from poor peasant to Ruin Greatsword-wielding menace by winning matches.\n\nThe Setup:\n1. Have a character with (ideally) all items in the game, and stash them all, except for: \n2. Start with the Commoners Set + Shortsword + Rickety Shield with no talismans\n3. Stats, infusions on weapons are all your choice\n\nThe Routine:\n1. Equip your character from everything you have in your inventory\n2. Begin a colosseum match or an invasion\n3. Fight with your pre-equipped stuff and the challenges that are currently active \n4. Every kill / round won nets you a click on 'Win', every death means one click on 'Lose'.\n5. See your amount of rewards and click the buttons, add rewarded items from the storage to your inventory. Do what it says on misfortunes.\n6. You can decide for yourself if you can change your equipment while in an invasion or undead match, but switching with D-Pad is always fine.\n7. In between rounds you can visit go the Roundtable and change Affinities, upgrade and change stuff around.\n\nWord meanings:\nReward - An item that has been given to you via the reward system. Rarities:\nWhite: Common, Blue: Rare, Orange: Legendary, Misfortune: Red, Grey: Armor, Turquoise: Spells\nMisfortune: An 'anti'-reward where you are penalized for losing by unequipping or stashing an equipped item.\nUnequip - Empty the slot the item is equipped in, keeping it in the inventory. Unless specified, the slot can be filled with another item but not the same one (until after the next fight).\nRemove / Stash - Put the item back into the storage. You may win it again.\nChallenge: A special misfortune type that limits your playstyle, but rewards you if you fulfill its conditions:\nWinning an encounter with the conditions active gives thhe respective additional rolls, but failing it forfeits any rolls you would have gained.\n\nAdditional stuff:\nRewards that you already have in your inventory are wasted.\nThe starting set / shortsword / shield are safe from stashing unless you want you're really hardcore I guess.\nIf you don't have an item it says and 'Go and fucking get it' isn't on the table, you may reroll.\nKilling furled fingers / hunters / the host and then dying means Win for every kill and then Lose for the death. There are no draws.\nYou can adjust the percentages of the different tiers in the options, there are also a lot of defaults.\nHave Fun and stay respectful.";
 
-license = "Source code of website available at: https://github.com/SlapmyFace/RagsToRiches-EldenRing\n\nImages were taken from the Eldenpedia at https://eldenring.wiki.gg/wiki/Eldenpedia. \nMany thanks to the members at Eldenpedia for giving the community a ton of information on the game!"
+const license = "Source code of website available at: https://github.com/SlapmyFace/RagsToRiches-EldenRing\n\nImages were taken from the Eldenpedia at https://eldenring.wiki.gg/wiki/Eldenpedia. \nMany thanks to the members at Eldenpedia for giving the community a ton of information on the game!"
 
-cookieDialogPre = "The following values will be saved:\n\n";
+const cookieDialogPre = "The following values will be saved:\n\n";
 
-cookieDialogPost = "\n\nThese values will be saved to your computer via cookies. ONLY these values will be saved and no other personal information or any other, plus the information does not leave this computer. Proceed?";
+const cookieDialogPost = "\n\nThese values will be saved to your computer via cookies. ONLY these values will be saved and no other personal information or any other, plus the information does not leave this computer. Proceed?";
