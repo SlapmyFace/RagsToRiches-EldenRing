@@ -71,21 +71,9 @@ var spells = 0;
 var misfortuneInARow = 0;
 var mode = "er";
 
-var consumablesList;
-var weaponList;
-var talismanList;
-var legendaryList;
-var armorList;
-var spellList;
-var miracleList;
-var misfortuneList;
-var challengeList;
-var avoidanceList = [
+const avoidanceList = [
 ["Lucky! You avoided a misfortune this time.", "", 0]
 ];
-var cookieDialogPre;
-var cookieDialogPost;
-var tutorial;
 
 var currentMisfortunes = [];
 
@@ -292,45 +280,56 @@ function useReward(rarity) {
             if (getValue("CraftingMaterials")) {
                 list = craftingMaterialsList;
 				if (getValue("useDLC")) {
-            		list.push(...craftingMaterialsListDLC);
+            		list = craftingMaterialsList
 				}
+                else {
+                    list = craftingMaterialsListAll
+                }
             }
-            else {
-                list = consumablesList;				
+            else {			
 				if (getValue("useDLC")) {
-            		list.push(...consumablesListDLC);
+            		list = consumablesListAll
 				}
+                else {
+            		list = consumablesList
+                }
             }
-            list.push(...uncraftablesList);
-
             imgType = rarity;
             break;
-        case "weapon":
-            list = weaponsList;		
+        case "weapon":		
 			if (getValue("useDLC")) {
-				list.push(...weaponsListDLC);
-			}
+				list = weaponsListAll;
+			} 
+            else {
+                list = weaponsList;
+            }
             imgType = rarity;
             break;
         case "talisman":
-            list = talismansList;
 			if (getValue("useDLC")) {
-				list.push(...talismansListDLC);
+                list = talismansListAll;
 			}
+            else {
+                list = talismansList;
+            }
             imgType = rarity;
             break;g
         case "legendary":
-            list = legendaryList;
 			if (getValue("useDLC")) {
-				list.push(...legendaryListDLC);
-			}
+                list = legendaryListAll;
+			} 
+            else {
+                list = legendaryList;
+            }
             imgType = rarity;
             break;
         case "armor":
-            list = armorList;
 			if (getValue("useDLC")) {
-				list.push(...armorListDLC);
+                list = armorListAll;
 			}
+            else {
+                list = armorList;
+            }
             imgType = rarity;
             useNestedList = true;
             break;
@@ -344,27 +343,34 @@ function useReward(rarity) {
 
                 if (check < 0.33) {
                     if (getValue("SpellRoll")) {
-                        list = spellList;
 						if (getValue("useDLC")) {
-							list.push(...spellListDLC);
+                            list = spellListAll;
 						}
+                        else {
+                            list = spellList;
+                        }
                         imgType = "sorcery";
                         chosen = true;
                     }
                 } else if (check < 0.66) {
                     if (getValue("IncantRoll")) {
-                        list = miracleList;
 						if (getValue("useDLC")) {
-							list.push(...miracleListDLC);
-						}
+                            list = miracleListAll;
+						} 
+                        else {
+                            list = miracleList;
+                        }
                         imgType = "miracle";
                         chosen = true;
                     }
                 } else {
                     list = ashOfWarList;
 						if (getValue("useDLC")) {
-							list.push(...ashOfWarListDLC);
+                            list = ashOfWarListAll;
 						}
+                        else {
+                            list = ashOfWarList;
+                        }
                     imgType = "pyromancy";
                     chosen = true;
                 }
@@ -383,22 +389,20 @@ function useReward(rarity) {
             randomItem += " (" + getConsumableAmount() + "x)";
         }
     }
+	
+    let wikiSearchterm = randomItem
 
     decreaseValue(rarity);
-
-    currentMisfortunes.push(["Add the following items to your repertoire: " + randomItem, "Add:" + randomItem, 1]);
-
-    fillEffect();
+    
 	if (rarity == "weapon" || rarity == "spell" || rarity == "legendary" || rarity == "talisman")
 	{
 		fillCard(imgType, randomItem, randomItem, randomItem);
 	}
 	else if (rarity == "consumable") {
-		fillCard(imgType, randomItem, randomItem, randomItem.replace(/\s*(?:\(\d+x\)|\d+)$/, ""));
+        wikiSearchterm = randomItem.replace(/\s*(?:\(\d+x\)|\d+)$/, "")
+		fillCard(imgType, randomItem, randomItem, wikiSearchterm);
 	}
 	else if (rarity == "armor") {
-	
-		let wikiSearchterm = ""
 			
 		const anyPiece = randomItem.match(/^Any piece of [^:\n]+:\s*([\s\S]+)$/i)
 		if (anyPiece) {
@@ -424,6 +428,10 @@ function useReward(rarity) {
 	else {
 		fillCard(imgType, randomItem, randomItem);
 	}
+
+    currentMisfortunes.push(["Add the following items to your inventory: " + randomItem, "Add: " + randomItem, 1, "https://eldenring.wiki.fextralife.com/index.php?search=" + wikiSearchterm]);
+
+    fillEffect();
 }
 
 function fixNameFormat(string) {
@@ -491,12 +499,15 @@ function fillEffect() {
         
         document.getElementById("currentEffect").innerText = "";
         
-        for (var i = 0; i < currentMisfortunes.length; i++) {
-            document.getElementById("currentEffect").innerText += currentMisfortunes[i][1];
-			if (currentMisfortunes[i][2] > 1 ) {
-				document.getElementById("currentEffect").innerText += ", " + currentMisfortunes[i][2] + " turns";
+        for (var i = currentMisfortunes.length - 1; i > -1 ; i--) {
+			if (currentMisfortunes[i][2] > 0 ) {
+                document.getElementById("currentEffect").innerText += currentMisfortunes[i][1];
+			    if (currentMisfortunes[i][2] > 1 ) {
+                    document.getElementById("currentEffect").innerText += ", " + currentMisfortunes[i][2] + " turns";
+                }
+                if (currentMisfortunes[i][3]) 
+                document.getElementById("currentEffect").innerText += "\n"
 			}
-            document.getElementById("currentEffect").innerText += "\n";
 			
         }
     } else {
@@ -552,18 +563,15 @@ function setInnerOf(rarity, amount) {
 }
 
 function showMisfortuneDetails() {
-    var detailsText = "Current misfortunes / challenge active:\n\n";
-    var i = 0;
+    var detailsText = "Current events active:\n\n";
 
     if (currentMisfortunes.length < 1) {
-        detailsText = "No misfortunes active.";
+        detailsText = "No events active.";
     } else {
-        currentMisfortunes.forEach(misfortuneIter => {
-            i++;
-            detailsText += i + ".\n" + misfortuneIter[1] + ":\n" + misfortuneIter[0] + "\n" + misfortuneIter[2] + " turn(s) left\n\n";
-        });
+        for (var i = currentMisfortunes.length - 1; i >= 0; i--) {
+            detailsText += (i + 1) + ". " + currentMisfortunes[i][1] + "\n";
+        }
     }
-
 
     alert(detailsText);
 }
@@ -848,15 +856,7 @@ function decreaseDuration() {
     if (currentMisfortunes.length > 0)
     {
         for (var i = 0; i < currentMisfortunes.length; i++) {
-//             console.log("Decreasing duration of " + currentMisfortunes[i][0] + " turns from " + currentMisfortunes[i][1] + " to " + (currentMisfortunes[i][1] - 1));
-            currentMisfortunes[i][2] -= 1;
-        }
-        
-        for (var i = currentMisfortunes.length - 1; i >= 0; i--) {
-            if (currentMisfortunes[i][2] < 1) {
-//                 console.log("Removing " + currentMisfortunes[i][0] + " from list.");
-                currentMisfortunes.splice(i, 1);
-            }
+            currentMisfortunes[i][2] = Math.max(-1, currentMisfortunes[i][2] - 1);
         }
     }
     
